@@ -1,0 +1,1825 @@
+{
+  "id": "net.filllip-namron",
+  "version": "3.0.0",
+  "compatibility": ">=13.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "brandColor": "#C0C81D",
+  "name": {
+    "en": "Namron"
+  },
+  "description": {
+    "en": "Namron Z-Wave switches, with repair, battery reading and dimming.",
+    "no": "Namrons Z-Wave-brytere, med reparasjon, batteriavlesning og dimming."
+  },
+  "category": [
+    "lights"
+  ],
+  "permissions": [
+    "homey:wireless:zwave"
+  ],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Thomas Torp"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Pål Hefre"
+      },
+      {
+        "name": "Filip Andre Larsen Tomren"
+      },
+      {
+        "name": "Åsmund Bakke Bø"
+      },
+      {
+        "name": "Wang Wendong"
+      }
+    ]
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "sr_on_button_mode_g4",
+        "title": {
+          "en": "On button is used",
+          "no": "På-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "[[group]]: On button is [[mode]]",
+          "no": "[[group]]: På-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711|4512714|4512774"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_off_button_mode_g4",
+        "title": {
+          "en": "Off button is used",
+          "no": "Av-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "[[group]]: Off button is [[mode]]",
+          "no": "[[group]]: Av-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711|4512714|4512774"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_on_button_mode_g2",
+        "title": {
+          "en": "On button is used",
+          "no": "På-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "[[group]]: On button is [[mode]]",
+          "no": "[[group]]: På-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512720"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_off_button_mode_g2",
+        "title": {
+          "en": "Off button is used",
+          "no": "Av-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "[[group]]: Off button is [[mode]]",
+          "no": "[[group]]: Av-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512720"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_on_button_mode",
+        "title": {
+          "en": "On button is used",
+          "no": "På-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "On button is [[mode]]",
+          "no": "På-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512713"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_off_button_mode",
+        "title": {
+          "en": "Off button is used",
+          "no": "Av-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "Off button is [[mode]]",
+          "no": "Av-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512713"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_brightness_type_button_mode",
+        "title": {
+          "en": "Brightness button is used",
+          "no": "Lysstyrke-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "Brightness [[type]] is [[mode]]",
+          "no": "Lysstyrke [[type]] er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512713"
+          },
+          {
+            "name": "type",
+            "type": "dropdown",
+            "title": {
+              "en": "Direction",
+              "no": "Retning"
+            },
+            "values": [
+              {
+                "id": "up",
+                "label": {
+                  "en": "up",
+                  "no": "opp"
+                }
+              },
+              {
+                "id": "down",
+                "label": {
+                  "en": "down",
+                  "no": "ned"
+                }
+              }
+            ]
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_switch_button_mode",
+        "title": {
+          "en": "On/off button is used",
+          "no": "Av/på-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "On/off button is [[mode]]",
+          "no": "Av/på-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512712"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_brightness_button_mode",
+        "title": {
+          "en": "Brightness button is used",
+          "no": "Lysstyrke-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "Brightness button is [[mode]]",
+          "no": "Lysstyrke-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512712"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_all_on_button_mode",
+        "title": {
+          "en": "All on button is used",
+          "no": "Alt på-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "All on button is [[mode]]",
+          "no": "Alt på-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_all_off_button_mode",
+        "title": {
+          "en": "All off button is used",
+          "no": "Alt av-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "All off button is [[mode]]",
+          "no": "Alt av-knappen er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sr_scene_button_mode_s2",
+        "title": {
+          "en": "Scene button is used",
+          "no": "Scene-knappen brukes"
+        },
+        "titleFormatted": {
+          "en": "[[scene]] is [[mode]]",
+          "no": "[[scene]] er [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711"
+          },
+          {
+            "name": "scene",
+            "type": "dropdown",
+            "title": {
+              "en": "Scene",
+              "no": "Scene"
+            },
+            "values": [
+              {
+                "id": "s1",
+                "label": {
+                  "en": "S1",
+                  "no": "S1"
+                }
+              },
+              {
+                "id": "s2",
+                "label": {
+                  "en": "S2",
+                  "no": "S2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "values": [
+              {
+                "id": "pressed",
+                "label": {
+                  "en": "pressed",
+                  "no": "trykket"
+                }
+              },
+              {
+                "id": "held_down",
+                "label": {
+                  "en": "held down",
+                  "no": "holdt nede"
+                }
+              },
+              {
+                "id": "released",
+                "label": {
+                  "en": "released",
+                  "no": "sluppet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dim_step_g4",
+        "title": {
+          "en": "Dim while the button is held",
+          "no": "Dimm mens knappen holdes"
+        },
+        "titleFormatted": {
+          "en": "Dim while [[group]] is held",
+          "no": "Dimm mens [[group]] holdes"
+        },
+        "hint": {
+          "en": "Runs twice a second while the button is held. Use the Step tag in \"Set relative dim level\" on your lights.",
+          "no": "Kjører to ganger i sekundet mens knappen holdes. Bruk taggen Steg i «Innstill relativt dempingsnivå» på lampene."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711|4512714|4512774"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "step",
+            "type": "number",
+            "title": {
+              "en": "Step",
+              "no": "Steg"
+            },
+            "example": 0.1
+          }
+        ]
+      },
+      {
+        "id": "dim_step_g2",
+        "title": {
+          "en": "Dim while the button is held",
+          "no": "Dimm mens knappen holdes"
+        },
+        "titleFormatted": {
+          "en": "Dim while [[group]] is held",
+          "no": "Dimm mens [[group]] holdes"
+        },
+        "hint": {
+          "en": "Runs twice a second while the button is held. Use the Step tag in \"Set relative dim level\" on your lights.",
+          "no": "Kjører to ganger i sekundet mens knappen holdes. Bruk taggen Steg i «Innstill relativt dempingsnivå» på lampene."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512720"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "step",
+            "type": "number",
+            "title": {
+              "en": "Step",
+              "no": "Steg"
+            },
+            "example": 0.1
+          }
+        ]
+      },
+      {
+        "id": "dim_step",
+        "title": {
+          "en": "Dim while the button is held",
+          "no": "Dimm mens knappen holdes"
+        },
+        "hint": {
+          "en": "Runs twice a second while the button is held. Use the Step tag in \"Set relative dim level\" on your lights.",
+          "no": "Kjører to ganger i sekundet mens knappen holdes. Bruk taggen Steg i «Innstill relativt dempingsnivå» på lampene."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512712|4512713"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "step",
+            "type": "number",
+            "title": {
+              "en": "Step",
+              "no": "Steg"
+            },
+            "example": 0.1
+          }
+        ]
+      },
+      {
+        "id": "button_multi",
+        "title": {
+          "en": "A button is pressed several times",
+          "no": "En knapp trykkes flere ganger"
+        },
+        "titleFormatted": {
+          "en": "[[button]] is pressed [[times]]",
+          "no": "[[button]] trykkes [[times]]"
+        },
+        "hint": {
+          "en": "The first press also starts flows for a single press.",
+          "no": "Det første trykket starter også flows for ett enkelt trykk."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711|4512712|4512713|4512714|4512720|4512774"
+          },
+          {
+            "name": "button",
+            "type": "autocomplete",
+            "title": {
+              "en": "Button",
+              "no": "Knapp"
+            },
+            "placeholder": {
+              "en": "Button",
+              "no": "Knapp"
+            }
+          },
+          {
+            "name": "times",
+            "type": "dropdown",
+            "title": {
+              "en": "Times",
+              "no": "Ganger"
+            },
+            "values": [
+              {
+                "id": "2",
+                "label": {
+                  "en": "twice",
+                  "no": "to ganger"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "three times",
+                  "no": "tre ganger"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "button_any",
+        "title": {
+          "en": "Any button is used",
+          "no": "En hvilken som helst knapp brukes"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512711|4512712|4512713|4512714|4512720|4512774"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "group",
+            "type": "number",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "example": 1
+          },
+          {
+            "name": "button",
+            "type": "string",
+            "title": {
+              "en": "Button",
+              "no": "Knapp"
+            },
+            "example": "on"
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode",
+              "no": "Måte"
+            },
+            "example": "pressed"
+          }
+        ]
+      },
+      {
+        "id": "4512714_on",
+        "deprecated": true,
+        "title": {
+          "en": "On",
+          "no": "På"
+        },
+        "titleFormatted": {
+          "en": "[[group]] on",
+          "no": "[[group]] på"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512714"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4512714_on_key_held_down",
+        "deprecated": true,
+        "title": {
+          "en": "On key held down",
+          "no": "På-knapp holdt nede"
+        },
+        "titleFormatted": {
+          "en": "[[group]] on key held down",
+          "no": "[[group]] på-knapp holdt nede"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512714"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4512714_on_key_released",
+        "deprecated": true,
+        "title": {
+          "en": "On key released",
+          "no": "På-knapp sluppet"
+        },
+        "titleFormatted": {
+          "en": "[[group]] on key released",
+          "no": "[[group]] på-knapp sluppet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512714"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4512714_off",
+        "deprecated": true,
+        "title": {
+          "en": "Off",
+          "no": "Av"
+        },
+        "titleFormatted": {
+          "en": "[[group]] off",
+          "no": "[[group]] av"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512714"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4512714_off_key_held_down",
+        "deprecated": true,
+        "title": {
+          "en": "Off key held down",
+          "no": "Av-knapp holdt nede"
+        },
+        "titleFormatted": {
+          "en": "[[group]] off key held down",
+          "no": "[[group]] av-knapp holdt nede"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512714"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4512714_off_key_released",
+        "deprecated": true,
+        "title": {
+          "en": "Off key released",
+          "no": "Av-knapp sluppet"
+        },
+        "titleFormatted": {
+          "en": "[[group]] off key released",
+          "no": "[[group]] av-knapp sluppet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=4512714"
+          },
+          {
+            "name": "group",
+            "type": "dropdown",
+            "title": {
+              "en": "Group",
+              "no": "Gruppe"
+            },
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "Group 1",
+                  "no": "Gruppe 1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Group 2",
+                  "no": "Gruppe 2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "Group 3",
+                  "no": "Gruppe 3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "Group 4",
+                  "no": "Gruppe 4"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "4512711",
+      "name": {
+        "en": "4512711 - Z-Wave 4 Channel Remote",
+        "no": "4512711 - Z-Wave 4 Kanal Fjernkontroll"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zwave"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2450",
+          "CR2450"
+        ]
+      },
+      "icon": "/drivers/4512711/assets/icon.svg",
+      "images": {
+        "small": "/drivers/4512711/assets/images/small.png",
+        "large": "/drivers/4512711/assets/images/large.png"
+      },
+      "repair": [
+        {
+          "id": "check"
+        }
+      ],
+      "settings": [
+        {
+          "id": "battery_read",
+          "type": "label",
+          "label": {
+            "en": "Battery last read",
+            "no": "Batteri sist lest"
+          },
+          "value": "-",
+          "hint": {
+            "en": "Read after a button press, at most twice a day.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+          }
+        }
+      ],
+      "zwave": {
+        "manufacturerId": [
+          816,
+          1080
+        ],
+        "productTypeId": [
+          768
+        ],
+        "productId": [
+          45826
+        ],
+        "associationGroups": [
+          1
+        ],
+        "learnmode": {
+          "image": "/drivers/4512711/assets/learnmode.svg",
+          "instruction": {
+            "en": "Hold both I and O in the top row for more than 3 seconds.\n\nThen press any button briefly every 3 to 4 seconds until Homey is finished. If the switch falls asleep, the pairing is incomplete.\n\nIf nothing happens, hold both buttons for more than 10 seconds to reset the switch, and try again.",
+            "no": "Hold inne både I og O i øverste rad i over 3 sekunder.\n\nDeretter: trykk kort på en knapp hvert 3. til 4. sekund til Homey er ferdig. Sovner bryteren, blir paringen ufullstendig.\n\nSkjer det ingenting, hold begge knappene inne i over 10 sekunder for å nullstille bryteren, og prøv igjen."
+          }
+        }
+      }
+    },
+    {
+      "id": "4512712",
+      "name": {
+        "en": "4512712/30 - Z-Wave 1 Channel",
+        "no": "4512712/30 - Z-Wave 1 Kanal bryter"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zwave"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2450"
+        ]
+      },
+      "icon": "/drivers/4512712/assets/icon.svg",
+      "images": {
+        "small": "/drivers/4512712/assets/images/small.png",
+        "large": "/drivers/4512712/assets/images/large.png"
+      },
+      "repair": [
+        {
+          "id": "check"
+        }
+      ],
+      "settings": [
+        {
+          "id": "battery_read",
+          "type": "label",
+          "label": {
+            "en": "Battery last read",
+            "no": "Batteri sist lest"
+          },
+          "value": "-",
+          "hint": {
+            "en": "Read after a button press, at most twice a day.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+          }
+        }
+      ],
+      "zwave": {
+        "manufacturerId": [
+          816,
+          1080
+        ],
+        "productTypeId": [
+          768
+        ],
+        "productId": [
+          41743
+        ],
+        "associationGroups": [
+          1
+        ],
+        "learnmode": {
+          "image": "/drivers/4512712/assets/learnmode.svg",
+          "instruction": {
+            "en": "Hold both buttons for more than 3 seconds.\n\nThen press any button briefly every 3 to 4 seconds until Homey is finished. If the switch falls asleep, the pairing is incomplete.\n\nIf nothing happens, hold both buttons for more than 10 seconds to reset the switch, and try again.",
+            "no": "Hold inne begge knappene i over 3 sekunder.\n\nDeretter: trykk kort på en knapp hvert 3. til 4. sekund til Homey er ferdig. Sovner bryteren, blir paringen ufullstendig.\n\nSkjer det ingenting, hold begge knappene inne i over 10 sekunder for å nullstille bryteren, og prøv igjen."
+          }
+        }
+      }
+    },
+    {
+      "id": "4512713",
+      "name": {
+        "en": "4512713 - Z-Wave 1 Channel",
+        "no": "4512713 - Z-Wave 1 Kanal bryter"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zwave"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2450"
+        ]
+      },
+      "icon": "/drivers/4512713/assets/icon.svg",
+      "images": {
+        "small": "/drivers/4512713/assets/images/small.png",
+        "large": "/drivers/4512713/assets/images/large.png"
+      },
+      "repair": [
+        {
+          "id": "check"
+        }
+      ],
+      "settings": [
+        {
+          "id": "battery_read",
+          "type": "label",
+          "label": {
+            "en": "Battery last read",
+            "no": "Batteri sist lest"
+          },
+          "value": "-",
+          "hint": {
+            "en": "Read after a button press, at most twice a day.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+          }
+        }
+      ],
+      "zwave": {
+        "manufacturerId": [
+          816,
+          1080
+        ],
+        "productTypeId": [
+          768
+        ],
+        "productId": [
+          41744
+        ],
+        "associationGroups": [
+          1
+        ],
+        "learnmode": {
+          "image": "/drivers/4512713/assets/learnmode.svg",
+          "instruction": {
+            "en": "Hold both I and O in the top row for more than 3 seconds.\n\nThen press any button briefly every 3 to 4 seconds until Homey is finished. If the switch falls asleep, the pairing is incomplete.\n\nIf nothing happens, hold both buttons for more than 10 seconds to reset the switch, and try again.",
+            "no": "Hold inne både I og O i øverste rad i over 3 sekunder.\n\nDeretter: trykk kort på en knapp hvert 3. til 4. sekund til Homey er ferdig. Sovner bryteren, blir paringen ufullstendig.\n\nSkjer det ingenting, hold begge knappene inne i over 10 sekunder for å nullstille bryteren, og prøv igjen."
+          }
+        }
+      }
+    },
+    {
+      "id": "4512714",
+      "name": {
+        "en": "4512714/22 - Z-Wave 4 Channel",
+        "no": "4512714/22 - Z-Wave 4 Kanal bryter"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zwave"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2450"
+        ]
+      },
+      "icon": "/drivers/4512714/assets/icon.svg",
+      "images": {
+        "small": "/drivers/4512714/assets/images/small.png",
+        "large": "/drivers/4512714/assets/images/large.png"
+      },
+      "repair": [
+        {
+          "id": "check"
+        }
+      ],
+      "settings": [
+        {
+          "id": "battery_read",
+          "type": "label",
+          "label": {
+            "en": "Battery last read",
+            "no": "Batteri sist lest"
+          },
+          "value": "-",
+          "hint": {
+            "en": "Read after a button press, at most twice a day.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+          }
+        }
+      ],
+      "zwave": {
+        "manufacturerId": [
+          816,
+          1080
+        ],
+        "productTypeId": [
+          768
+        ],
+        "productId": [
+          41733
+        ],
+        "associationGroups": [
+          1
+        ],
+        "learnmode": {
+          "image": "/drivers/4512714/assets/learnmode.svg",
+          "instruction": {
+            "en": "Hold both I and O in the top row for more than 3 seconds.\n\nThen press any button briefly every 3 to 4 seconds until Homey is finished. If the switch falls asleep, the pairing is incomplete.\n\nIf nothing happens, hold both buttons for more than 10 seconds to reset the switch, and try again.",
+            "no": "Hold inne både I og O i øverste rad i over 3 sekunder.\n\nDeretter: trykk kort på en knapp hvert 3. til 4. sekund til Homey er ferdig. Sovner bryteren, blir paringen ufullstendig.\n\nSkjer det ingenting, hold begge knappene inne i over 10 sekunder for å nullstille bryteren, og prøv igjen."
+          }
+        }
+      }
+    },
+    {
+      "id": "4512720",
+      "name": {
+        "en": "4512720/31 - Z-Wave 2 Channel",
+        "no": "4512720/31 - Z-Wave 2 Kanal Bryter"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zwave"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2450"
+        ]
+      },
+      "icon": "/drivers/4512720/assets/icon.svg",
+      "images": {
+        "small": "/drivers/4512720/assets/images/small.png",
+        "large": "/drivers/4512720/assets/images/large.png"
+      },
+      "repair": [
+        {
+          "id": "check"
+        }
+      ],
+      "settings": [
+        {
+          "id": "battery_read",
+          "type": "label",
+          "label": {
+            "en": "Battery last read",
+            "no": "Batteri sist lest"
+          },
+          "value": "-",
+          "hint": {
+            "en": "Read after a button press, at most twice a day.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+          }
+        }
+      ],
+      "zwave": {
+        "manufacturerId": [
+          816,
+          1080
+        ],
+        "productTypeId": [
+          768
+        ],
+        "productId": [
+          41734
+        ],
+        "associationGroups": [
+          1
+        ],
+        "learnmode": {
+          "image": "/drivers/4512720/assets/learnmode.svg",
+          "instruction": {
+            "en": "Hold both I and O in the top row for more than 3 seconds.\n\nThen press any button briefly every 3 to 4 seconds until Homey is finished. If the switch falls asleep, the pairing is incomplete.\n\nIf nothing happens, hold both buttons for more than 10 seconds to reset the switch, and try again.",
+            "no": "Hold inne både I og O i øverste rad i over 3 sekunder.\n\nDeretter: trykk kort på en knapp hvert 3. til 4. sekund til Homey er ferdig. Sovner bryteren, blir paringen ufullstendig.\n\nSkjer det ingenting, hold begge knappene inne i over 10 sekunder for å nullstille bryteren, og prøv igjen."
+          }
+        }
+      }
+    },
+    {
+      "id": "4512774",
+      "name": {
+        "en": "4512774/75 - Z-Wave 4 Channel",
+        "no": "4512774/75 - Z-Wave 4 Kanal Bryter"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zwave"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2450"
+        ]
+      },
+      "icon": "/drivers/4512774/assets/icon.svg",
+      "images": {
+        "small": "/drivers/4512774/assets/images/small.png",
+        "large": "/drivers/4512774/assets/images/large.png"
+      },
+      "repair": [
+        {
+          "id": "check"
+        }
+      ],
+      "settings": [
+        {
+          "id": "battery_read",
+          "type": "label",
+          "label": {
+            "en": "Battery last read",
+            "no": "Batteri sist lest"
+          },
+          "value": "-",
+          "hint": {
+            "en": "Read after a button press, at most twice a day.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+          }
+        }
+      ],
+      "zwave": {
+        "manufacturerId": 1080,
+        "productTypeId": [
+          512
+        ],
+        "productId": [
+          54025
+        ],
+        "associationGroups": [
+          1
+        ],
+        "learnmode": {
+          "image": "/drivers/4512774/assets/learnmode.svg",
+          "instruction": {
+            "en": "Press the prog button on the back 3 times.\n\nThen press any button briefly every 3 to 4 seconds until Homey is finished. If the switch falls asleep, the pairing is incomplete.",
+            "no": "Trykk 3 ganger på prog-knappen på baksiden.\n\nDeretter: trykk kort på en knapp hvert 3. til 4. sekund til Homey er ferdig. Sovner bryteren, blir paringen ufullstendig."
+          }
+        }
+      }
+    }
+  ]
+}

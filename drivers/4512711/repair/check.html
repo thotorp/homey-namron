@@ -1,0 +1,76 @@
+<style>
+  #check .box { padding: 16px; border-radius: 10px; background: rgba(127, 127, 127, .12); margin: 12px 0; }
+  #check .big { font-size: 18px; font-weight: 600; }
+  #check ol { padding-left: 20px; margin: 8px 0 0; }
+  #check li { margin: 6px 0; }
+  #check button { margin-top: 12px; }
+  #check [hidden] { display: none; }
+</style>
+<div id="check">
+  <div class="box">
+    <div class="big" id="check-result" role="status"></div>
+    <div id="check-detail"></div>
+    <button class="homey-button-primary-full" id="check-replace" hidden></button>
+  </div>
+  <div class="box" id="check-active" hidden>
+    <div id="check-active-text"></div>
+    <button class="homey-button-secondary-shadow-full" id="check-undo"></button>
+  </div>
+  <div class="box">
+    <div class="big" id="check-help-title"></div>
+    <ol id="check-help"></ol>
+  </div>
+</div>
+<script type="application/javascript">
+  (function () {
+    var el = function (id) { return document.getElementById('check-' + id); };
+    var t = function (key, tokens) { return Homey.__('repair.' + key, tokens); };
+    var name = '';
+
+    function show(result, detail) {
+      el('result').textContent = result;
+      el('detail').textContent = detail || '';
+      el('replace').hidden = true;
+    }
+    function render(status) {
+      name = status.name;
+      el('active').hidden = !status.replacement;
+      if (status.replacement) el('active-text').textContent = t('active', { name: status.replacement });
+    }
+    function call(event) {
+      el('replace').disabled = el('undo').disabled = true;
+      return Homey.emit(event).then(function (status) { render(status); return status; })
+        .catch(function (err) { show(t('failed'), err.message || String(err)); })
+        .then(function (status) { el('replace').disabled = el('undo').disabled = false; return status; });
+    }
+
+    Homey.setTitle(t('title'));
+    show(t('press'), t('pressDetail'));
+    el('undo').textContent = t('undo');
+    el('help-title').textContent = t('helpTitle');
+    ['help1', 'help2', 'help3', 'help4'].forEach(function (key) {
+      var li = document.createElement('li');
+      li.textContent = t(key);
+      el('help').appendChild(li);
+    });
+
+    Homey.on('press', function (press) {
+      var button = (press.group ? t('group', { group: press.group }) + ' ' : '') + t(press.button) + '.';
+      if (press.from === 'own') return show(t('ok'), button);
+      if (press.from === 'replacement') return show(t('okReplacement', { name: press.name }), button);
+      show(t('other', { name: press.name }), t('otherDetail', { name: name, other: press.name }));
+      el('replace').textContent = t('replace', { name: press.name });
+      el('replace').hidden = false;
+    });
+    Homey.on('battery', function (level) {
+      el('detail').textContent += ' ' + t('battery', { level: level });
+    });
+    el('replace').onclick = function () {
+      call('replace').then(function (status) { if (status) show(t('replaced'), t('replacedDetail', { name: status.name })); });
+    };
+    el('undo').onclick = function () {
+      call('undo').then(function (status) { if (status) show(t('press'), t('pressDetail')); });
+    };
+    call('status');
+  })();
+</script>

@@ -1,0 +1,10 @@
+{
+  "name": "homey-namron",
+  "version": "3.0.0",
+  "private": true,
+  "license": "GPL-3.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}
