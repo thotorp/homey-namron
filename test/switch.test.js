@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { setup } = require('./fakes');
+const { setup, flush } = require('./fakes');
 const { MODELS } = require('../lib/scene');
 const { parseBattery, shouldRead } = require('../lib/battery');
 const manifest = require('../app.json');
@@ -147,28 +147,36 @@ test('a replacement can be replaced, stand in for two, and never loops', async (
   assert.strictEqual(await fired(a), 'ABC');
 });
 
-test('read all batteries asks each switch at its next press, and again after a failure', async t => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 29) });
+test('read all batteries leaves one request waiting until the switch wakes up', async () => {
   const api = require('../api');
   const s = await setup();
-  let fail = false;
-  const a = await s.add('A', { answer: async () => { if (fail) throw new Error('timeout'); return { 'Battery Level (Raw)': [40] }; } });
+  const waiting = [];
+  const a = await s.add('A', { answer: () => new Promise((resolve, reject) => waiting.push({ resolve, reject })) });
   const gone = await s.add('Gone', { node: false });
-  const reads = () => s.nodes.get(a).reads;
+  const list = async () => (await api.getSwitches({ homey: s.homey })).map(x => [x.waiting, x.battery]);
+  await api.askForBatteries({ homey: s.homey });
+  await api.askForBatteries({ homey: s.homey });
   await s.press(a, 1);
   await s.press(a, 1);
-  assert.strictEqual(reads(), 1);
-  assert.deepStrictEqual((await api.askForBatteries({ homey: s.homey })).map(x => x.waiting), [true, false]);
+  assert.strictEqual(waiting.length, 1);
   assert.strictEqual(gone.battery.asked, false);
-  fail = true;
-  await s.press(a, 1);
+  assert.deepStrictEqual(await list(), [[true, null], [false, null]]);
+
+  waiting[0].reject(new Error('timeout'));
+  await flush();
   assert.strictEqual(s.sent.at(-1)[0], 'batteryFailed');
-  fail = false;
   await s.press(a, 1);
-  assert.strictEqual(reads(), 3);
-  assert.deepStrictEqual((await api.getSwitches({ homey: s.homey })).map(x => x.waiting), [false, false]);
-  await s.press(a, 1);
-  assert.strictEqual(reads(), 3);
+  assert.strictEqual(waiting.length, 2);
+
+  // Homey refuses the settings while the wake-up interval is 0. The level must still be shown.
+  a.setSettings = async () => { throw new Error('Out Of Bounds: zw_wakeup_interval'); };
+  waiting[1].resolve({ 'Battery Level (Raw)': [40] });
+  await flush();
+  assert.strictEqual(a.values.measure_battery, 40);
+  const [[still, text]] = await list();
+  assert.strictEqual(still, false);
+  assert.match(text, /^40 % · /);
+  assert.deepStrictEqual(s.sent.at(-1), ['battery', { id: '{"token":"A"}', level: 40 }]);
 });
 
 const dimSteps = s => s.fired.filter(f => f.id.startsWith('dim_step'));

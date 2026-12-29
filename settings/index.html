@@ -61,7 +61,7 @@
           var info = add(row, 'div', '');
           add(info, 'div', item.name);
           if (item.waiting) add(info, 'div', t('waiting'), 'small');
-          else add(info, 'div', item.battery && item.battery !== '-' ? t('read', { text: item.battery }) : t('notRead'), 'small');
+          else add(info, 'div', item.battery ? t('read', { text: item.battery }) : t('notRead'), 'small');
           if (!item.replacement) return;
           add(info, 'div', t('active', { name: item.replacement }), 'small');
           add(row, 'button', t('undo'), 'homey-button-secondary-shadow').onclick = function () {

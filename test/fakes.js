@@ -63,7 +63,6 @@ class Setup {
       setStoreValue: async (key, value) => { store[key] = value; },
       unsetStoreValue: async key => { delete store[key]; },
       hasCapability: id => id === 'measure_battery' || alarm,
-      getSetting: key => device.settings[key],
       setAvailable: async () => { device.available = true; },
     });
     device.error = (...args) => device.errors.push(args.join(' '));

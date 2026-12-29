@@ -35,9 +35,9 @@
     "help2": "Ikke slett den gamle bryteren i Homey. Legg den til på nytt som en ny enhet, og trykk på en knapp hvert 3. til 4. sekund mens den pares.",
     "help3": "Kom tilbake hit, trykk på en knapp på bryteren og velg den gamle.",
     "readAll": "Hent alle batterier nå",
-    "readAllDetail": "Bryterne sover. Trykk kort på en knapp på hver av dem, så leses batteriet med en gang. Trykket gjør også det knappen vanligvis gjør.",
-    "waiting": "Venter på et trykk",
-    "batteryFailed": "Fikk ikke svar om batteriet, trykk en gang til.",
+    "readAllDetail": "Bryterne sover og må vekkes for hånd. Hold begge knappene i øverste rad på hver bryter i to sekunder, og slipp. Ikke hold lenger: etter ti sekunder nullstilles bryteren og faller ut av Homey.",
+    "waiting": "Venter på at bryteren våkner",
+    "batteryFailed": "Fikk ikke svar om batteriet, vekk bryteren en gang til.",
     "allRead": "Alle batteriene er lest"
   }
 }

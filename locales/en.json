@@ -35,9 +35,9 @@
     "help2": "Do not delete the old switch in Homey. Add it again as a new device, and press a button every 3 to 4 seconds while pairing.",
     "help3": "Come back here, press a button on the switch and choose the old one.",
     "readAll": "Read all batteries now",
-    "readAllDetail": "The switches are asleep. Press a button briefly on each of them, and the level is read right away. The press also does what the button normally does.",
-    "waiting": "Waiting for a press",
-    "batteryFailed": "No answer about the battery, press once more.",
+    "readAllDetail": "The switches are asleep and must be woken by hand. On each switch, hold both buttons in the top row for two seconds, then release. Do not hold longer: after ten seconds the switch is reset and drops out of Homey.",
+    "waiting": "Waiting for the switch to wake up",
+    "batteryFailed": "No answer about the battery, wake the switch once more.",
     "allRead": "All batteries are read"
   }
 }

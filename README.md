@@ -7,8 +7,9 @@ A private Homey Pro app for Namron's battery powered Z-Wave switches. It is inst
 - **Repair:** Homey does not offer repair for Z-Wave devices, so it is on the app's settings page. It shows
   that a switch gets through, and lets a newly added switch run the flows of one that
   dropped out of the network. The old device must stay in Homey.
-- **Battery:** read right after a button press, at most twice a day. The device settings show when.
-  "Read all batteries now" on the settings page reads each switch at its next press instead.
+- **Battery:** the switches only answer when they are awake, and a button press does not wake them enough.
+  New switches are set to wake up once a week. "Read all batteries now" on the settings page shows how to
+  wake them by hand. The settings page shows when each level was read.
 - **Dimming:** the "Dim while the button is held" card runs twice a second with a Step tag. Use the tag
   in "Set relative dim level" on the lights.
 - **More triggers:** two or three quick presses, and one card for any button with tags.
