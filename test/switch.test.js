@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { setup, flush } = require('./fakes');
+const { setup } = require('./fakes');
 const { MODELS } = require('../lib/scene');
 const { parseBattery, shouldRead } = require('../lib/battery');
 const manifest = require('../app.json');
@@ -94,24 +94,25 @@ test('a dropped switch keeps its flows through its replacement', async () => {
   const s = await setup();
   const old = await s.add('Old', { node: false });
   const fresh = await s.add('Fresh');
-  const { handlers, sent } = await s.repair(old);
-  await assert.rejects(handlers.replace());
+  const api = require('../api');
+  const [oldId, freshId] = (await api.getSwitches({ homey: s.homey })).map(x => x.id);
 
   await s.press(fresh, 1);
   assert.strictEqual(await runs(s, 'Old', '4512714_on', { group: '1' }), 0);
-  assert.strictEqual(sent[0][1].from, 'other');
-  assert.strictEqual(sent[0][1].name, 'Fresh');
+  assert.deepStrictEqual(s.sent, [['press', { id: freshId, button: 'Gruppe 1: på' }], ['battery', { id: freshId, level: 87 }]]);
 
-  assert.deepStrictEqual(await handlers.replace(), { name: 'Old', replacement: 'Fresh' });
+  const list = await api.replaceSwitch({ homey: s.homey, body: { id: oldId, by: freshId } });
+  assert.deepStrictEqual(list.map(x => x.replacement), ['Fresh', null]);
   assert.strictEqual(old.available, true);
   await s.press(fresh, 8, 2);
+  await fresh.onDeleted();
   assert.strictEqual(await runs(s, 'Old', 'sr_off_button_mode_g4', { group: '4', mode: 'held_down' }), 1);
-  assert.strictEqual(sent.at(-1)[1].from, 'replacement');
 
-  assert.deepStrictEqual(await handlers.undo(), { name: 'Old', replacement: null });
+  assert.deepStrictEqual((await api.replaceSwitch({ homey: s.homey, body: { id: oldId } })).map(x => x.replacement), [null, null]);
   s.fired = [];
   await s.press(fresh, 1);
   assert.deepStrictEqual([...new Set(s.fired.map(f => f.device))], ['Fresh']);
+  for (const body of [{ id: 'x' }, { id: oldId, by: 'x' }, { id: oldId, by: oldId }]) await assert.rejects(api.replaceSwitch({ homey: s.homey, body }));
 });
 
 test('a second replacement takes over from the first', async () => {
@@ -138,9 +139,6 @@ test('a replacement can be replaced, stand in for two, and never loops', async (
   await s.driver.setReplacement(a, b);
   await s.driver.setReplacement(b, c);
   assert.strictEqual(await fired(c), 'ABC');
-  const { sent } = await s.repair(a);
-  await s.press(c, 1);
-  assert.strictEqual(sent[0][1].from, 'replacement');
   await s.driver.setReplacement(a, c);
   assert.strictEqual(await fired(c), 'ABC');
   assert.strictEqual(await fired(b), 'B');
@@ -149,17 +147,28 @@ test('a replacement can be replaced, stand in for two, and never loops', async (
   assert.strictEqual(await fired(a), 'ABC');
 });
 
-test('repair shows the own switch as working, and stops listening when closed', async () => {
+test('read all batteries asks each switch at its next press, and again after a failure', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 29) });
+  const api = require('../api');
   const s = await setup();
-  const a = await s.add('A');
-  const { handlers, sent } = await s.repair(a);
-  await s.press(a, 3);
-  await flush();
-  assert.deepStrictEqual(sent, [['press', { button: 'on', group: '2', from: 'own', name: 'A' }], ['battery', 87]]);
-  await assert.rejects(handlers.replace());
-  await handlers.disconnect();
-  await s.press(a, 3);
-  assert.strictEqual(sent.length, 2);
+  let fail = false;
+  const a = await s.add('A', { answer: async () => { if (fail) throw new Error('timeout'); return { 'Battery Level (Raw)': [40] }; } });
+  const gone = await s.add('Gone', { node: false });
+  const reads = () => s.nodes.get(a).reads;
+  await s.press(a, 1);
+  await s.press(a, 1);
+  assert.strictEqual(reads(), 1);
+  assert.deepStrictEqual((await api.askForBatteries({ homey: s.homey })).map(x => x.waiting), [true, false]);
+  assert.strictEqual(gone.battery.asked, false);
+  fail = true;
+  await s.press(a, 1);
+  assert.strictEqual(s.sent.at(-1)[0], 'batteryFailed');
+  fail = false;
+  await s.press(a, 1);
+  assert.strictEqual(reads(), 3);
+  assert.deepStrictEqual((await api.getSwitches({ homey: s.homey })).map(x => x.waiting), [false, false]);
+  await s.press(a, 1);
+  assert.strictEqual(reads(), 3);
 });
 
 const dimSteps = s => s.fired.filter(f => f.id.startsWith('dim_step'));
@@ -291,17 +300,19 @@ test('a replacement dims for the old switch too', async () => {
   assert.strictEqual(await runs(s, 'Old', 'dim_step_g4', { group: '1' }), 1);
 });
 
-test('texts and files are complete', async () => {
-  const [en, no] = ['en', 'no'].map(l => require(`../locales/${l}.json`).repair);
-  assert.deepStrictEqual(Object.keys(en).sort(), Object.keys(no).sort());
+test('texts and files are complete', () => {
+  const [en, no] = ['en', 'no'].map(l => require(`../locales/${l}.json`));
   const tokens = text => (text.match(/__\w+?__/g) || []).sort();
-  for (const key of Object.keys(en)) assert.deepStrictEqual(tokens(en[key]), tokens(no[key]), key);
-  for (const { button } of Object.values(MODELS).flat()) assert.ok(en[button], button);
+  for (const part of ['button', 'settings']) {
+    assert.deepStrictEqual(Object.keys(en[part]), Object.keys(no[part]));
+    for (const key of Object.keys(en[part])) assert.deepStrictEqual(tokens(en[part][key]), tokens(no[part][key]), key);
+  }
+  for (const { button } of Object.values(MODELS).flat()) assert.ok(en.button[button], button);
   const root = path.join(__dirname, '..');
-  const view = fs.readFileSync(path.join(root, 'drivers/4512714/repair/check.html'), 'utf8');
-  for (const [, key] of view.matchAll(/\bt\('(\w+)'/g)) assert.ok(en[key], key);
-  for (const { id, icon, images, zwave } of manifest.drivers) {
-    assert.strictEqual(fs.readFileSync(path.join(root, `drivers/${id}/repair/check.html`), 'utf8'), view);
+  const page = fs.readFileSync(path.join(root, 'settings/index.html'), 'utf8');
+  for (const [, key] of page.matchAll(/\bt\('(\w+)'/g)) assert.ok(en.settings[key], key);
+  assert.deepStrictEqual(Object.keys(manifest.api), Object.keys(require('../api')));
+  for (const { icon, images, zwave } of manifest.drivers) {
     for (const file of [icon, images.small, images.large, zwave.learnmode.image]) assert.ok(fs.existsSync(path.join(root, file)), file);
   }
 });

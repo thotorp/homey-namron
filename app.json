@@ -1,6 +1,6 @@
 {
   "id": "net.filllip-namron",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "compatibility": ">=13.2.0",
   "sdk": 3,
   "platforms": [
@@ -1436,11 +1436,6 @@
         "small": "/drivers/4512711/assets/images/small.png",
         "large": "/drivers/4512711/assets/images/large.png"
       },
-      "repair": [
-        {
-          "id": "check"
-        }
-      ],
       "settings": [
         {
           "id": "battery_read",
@@ -1451,8 +1446,8 @@
           },
           "value": "-",
           "hint": {
-            "en": "Read after a button press, at most twice a day.",
-            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+            "en": "Read after a button press, at most twice a day. The app settings can read all switches at once.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet. Fra innstillingene til appen kan alle bryterne leses på nytt."
           }
         }
       ],
@@ -1505,11 +1500,6 @@
         "small": "/drivers/4512712/assets/images/small.png",
         "large": "/drivers/4512712/assets/images/large.png"
       },
-      "repair": [
-        {
-          "id": "check"
-        }
-      ],
       "settings": [
         {
           "id": "battery_read",
@@ -1520,8 +1510,8 @@
           },
           "value": "-",
           "hint": {
-            "en": "Read after a button press, at most twice a day.",
-            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+            "en": "Read after a button press, at most twice a day. The app settings can read all switches at once.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet. Fra innstillingene til appen kan alle bryterne leses på nytt."
           }
         }
       ],
@@ -1574,11 +1564,6 @@
         "small": "/drivers/4512713/assets/images/small.png",
         "large": "/drivers/4512713/assets/images/large.png"
       },
-      "repair": [
-        {
-          "id": "check"
-        }
-      ],
       "settings": [
         {
           "id": "battery_read",
@@ -1589,8 +1574,8 @@
           },
           "value": "-",
           "hint": {
-            "en": "Read after a button press, at most twice a day.",
-            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+            "en": "Read after a button press, at most twice a day. The app settings can read all switches at once.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet. Fra innstillingene til appen kan alle bryterne leses på nytt."
           }
         }
       ],
@@ -1643,11 +1628,6 @@
         "small": "/drivers/4512714/assets/images/small.png",
         "large": "/drivers/4512714/assets/images/large.png"
       },
-      "repair": [
-        {
-          "id": "check"
-        }
-      ],
       "settings": [
         {
           "id": "battery_read",
@@ -1658,8 +1638,8 @@
           },
           "value": "-",
           "hint": {
-            "en": "Read after a button press, at most twice a day.",
-            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+            "en": "Read after a button press, at most twice a day. The app settings can read all switches at once.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet. Fra innstillingene til appen kan alle bryterne leses på nytt."
           }
         }
       ],
@@ -1712,11 +1692,6 @@
         "small": "/drivers/4512720/assets/images/small.png",
         "large": "/drivers/4512720/assets/images/large.png"
       },
-      "repair": [
-        {
-          "id": "check"
-        }
-      ],
       "settings": [
         {
           "id": "battery_read",
@@ -1727,8 +1702,8 @@
           },
           "value": "-",
           "hint": {
-            "en": "Read after a button press, at most twice a day.",
-            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+            "en": "Read after a button press, at most twice a day. The app settings can read all switches at once.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet. Fra innstillingene til appen kan alle bryterne leses på nytt."
           }
         }
       ],
@@ -1781,11 +1756,6 @@
         "small": "/drivers/4512774/assets/images/small.png",
         "large": "/drivers/4512774/assets/images/large.png"
       },
-      "repair": [
-        {
-          "id": "check"
-        }
-      ],
       "settings": [
         {
           "id": "battery_read",
@@ -1796,8 +1766,8 @@
           },
           "value": "-",
           "hint": {
-            "en": "Read after a button press, at most twice a day.",
-            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet."
+            "en": "Read after a button press, at most twice a day. The app settings can read all switches at once.",
+            "no": "Leses etter et knappetrykk, høyst to ganger i døgnet. Fra innstillingene til appen kan alle bryterne leses på nytt."
           }
         }
       ],
@@ -1821,5 +1791,19 @@
         }
       }
     }
-  ]
+  ],
+  "api": {
+    "getSwitches": {
+      "method": "GET",
+      "path": "/switches"
+    },
+    "askForBatteries": {
+      "method": "PUT",
+      "path": "/batteries"
+    },
+    "replaceSwitch": {
+      "method": "PUT",
+      "path": "/replace"
+    }
+  }
 }

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    .box { padding: 16px; border-radius: 10px; background: rgba(127, 127, 127, .12); margin: 12px 0; }
+    .big { font-size: 18px; font-weight: 600; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; }
+    .row + .row { border-top: 1px solid rgba(127, 127, 127, .25); }
+    .small { font-size: 14px; opacity: .75; }
+    #take { margin-top: 14px; }
+    #read-all { width: 100%; margin: 8px 0; }
+    #old, #replace { width: 100%; margin-top: 8px; }
+    ol { padding-left: 20px; margin: 8px 0 0; }
+    li { margin: 6px 0; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header class="homey-header"><h1 class="homey-title" id="title"></h1></header>
+  <div class="box">
+    <div class="big" id="result" role="status"></div>
+    <div id="detail"></div>
+    <div id="take" hidden>
+      <label for="old" id="take-label"></label>
+      <select class="homey-form-select" id="old"></select>
+      <button class="homey-button-primary-full" id="replace"></button>
+    </div>
+  </div>
+  <div class="box"><div class="big" id="list-title"></div><div id="list"></div>
+    <button class="homey-button-secondary-shadow-full" id="read-all"></button>
+    <div class="small" id="read-all-detail" role="status"></div>
+  </div>
+  <div class="box"><div class="big" id="help-title"></div><ol id="help"></ol></div>
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var el = function (id) { return document.getElementById(id); };
+      var t = function (key, tokens) { return Homey.__('settings.' + key, tokens); };
+      var add = function (parent, tag, text, className) {
+        var child = parent.appendChild(document.createElement(tag));
+        child.textContent = text;
+        if (className) child.className = className;
+        return child;
+      };
+      var switches = [];
+      var current = null;
+      var reading = false;
+      var find = function (id) { return switches.filter(function (s) { return s.id === id; })[0]; };
+
+      function show(result, detail) {
+        el('result').textContent = result;
+        el('detail').textContent = detail || '';
+        el('take').hidden = true;
+      }
+      function render(list) {
+        switches = list;
+        el('list').textContent = '';
+        list.forEach(function (item) {
+          var row = add(el('list'), 'div', '', 'row');
+          var info = add(row, 'div', '');
+          add(info, 'div', item.name);
+          if (item.waiting) add(info, 'div', t('waiting'), 'small');
+          else add(info, 'div', item.battery && item.battery !== '-' ? t('read', { text: item.battery }) : t('notRead'), 'small');
+          if (!item.replacement) return;
+          add(info, 'div', t('active', { name: item.replacement }), 'small');
+          add(row, 'button', t('undo'), 'homey-button-secondary-shadow').onclick = function () {
+            replace({ id: item.id }, function () { show(t('undone')); });
+          };
+        });
+      }
+      function load(done) {
+        Homey.api('GET', '/switches', null, function (err, list) {
+          if (err) return show(t('failed'), err.message || String(err));
+          render(list);
+          if (done) done();
+        });
+      }
+      function replace(body, done) {
+        el('replace').disabled = true;
+        Homey.api('PUT', '/replace', body, function (err, list) {
+          el('replace').disabled = false;
+          if (err) return show(t('failed'), err.message || String(err));
+          render(list);
+          done();
+        });
+      }
+      function pressed(press) {
+        var source = find(press.id);
+        if (!source) return;
+        current = source;
+        show(t('from', { name: source.name }), press.button);
+        var others = switches.filter(function (s) { return s.id !== source.id && s.model === source.model && s.replacement !== source.name; });
+        el('old').textContent = '';
+        add(el('old'), 'option', t('choose')).value = '';
+        others.forEach(function (s) { add(el('old'), 'option', s.name).value = s.id; });
+        el('take').hidden = !others.length;
+      }
+
+      Homey.on('press', function (press) {
+        // A switch that was just paired is not in the list yet
+        if (find(press.id)) pressed(press);
+        else load(function () { pressed(press); });
+      });
+      Homey.on('battery', function (battery) {
+        load(function () {
+          if (reading && !switches.some(function (s) { return s.waiting; })) {
+            reading = false;
+            el('read-all-detail').textContent = t('allRead');
+          }
+          if (current && current.id === battery.id) el('detail').textContent += '. ' + t('battery', { level: battery.level });
+        });
+      });
+      Homey.on('batteryFailed', function (battery) {
+        if (current && current.id === battery.id) el('detail').textContent += '. ' + t('batteryFailed');
+      });
+      el('read-all').onclick = function () {
+        Homey.api('PUT', '/batteries', {}, function (err, list) {
+          if (err) return show(t('failed'), err.message || String(err));
+          reading = true;
+          el('read-all-detail').textContent = t('readAllDetail');
+          render(list);
+        });
+      };
+      el('replace').onclick = function () {
+        var old = find(el('old').value);
+        var by = current;
+        if (!old) return el('old').focus();
+        replace({ id: old.id, by: by.id }, function () { show(t('replaced'), t('replacedDetail', { old: old.name, name: by.name })); });
+      };
+
+      el('title').textContent = t('title');
+      el('take-label').textContent = t('takeOver');
+      el('replace').textContent = t('replace');
+      el('read-all').textContent = t('readAll');
+      el('list-title').textContent = t('switches');
+      el('help-title').textContent = t('helpTitle');
+      ['help1', 'help2', 'help3'].forEach(function (key) { add(el('help'), 'li', t(key)); });
+      show(t('press'), t('pressDetail'));
+      load();
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

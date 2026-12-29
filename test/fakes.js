@@ -20,6 +20,7 @@ class Setup {
     this.model = model;
     this.fired = [];
     this.devices = [];
+    this.sent = [];
     this.nodes = new Map();
     this.homey = {
       manifest,
@@ -42,6 +43,8 @@ class Setup {
           return node;
         },
       },
+      api: { realtime: (event, data) => { this.sent.push([event, data]); } },
+      drivers: { getDrivers: () => ({ [model]: this.driver }) },
       i18n: { getLanguage: () => 'no' },
       clock: { getTimezone: () => 'America/New_York' },
     };
@@ -60,6 +63,7 @@ class Setup {
       setStoreValue: async (key, value) => { store[key] = value; },
       unsetStoreValue: async key => { delete store[key]; },
       hasCapability: id => id === 'measure_battery' || alarm,
+      getSetting: key => device.settings[key],
       setAvailable: async () => { device.available = true; },
     });
     device.error = (...args) => device.errors.push(args.join(' '));
@@ -86,22 +90,11 @@ class Setup {
     await flush();
   }
 
-  async repair(device) {
-    const handlers = {};
-    const sent = [];
-    await this.driver.onRepair({
-      setHandler: (event, fn) => { handlers[event] = fn; },
-      emit: async (event, data) => { sent.push([event, data]); },
-    }, device);
-    return { handlers, sent };
-  }
-
 }
 
 async function setup(model = '4512714') {
   const s = new Setup(model);
   await s.homey.app.onInit();
-  await s.driver.onInit();
   return s;
 }
 
